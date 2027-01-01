@@ -134,7 +134,8 @@ final class Cli {
         );
       }
 
-      $config_dir = dirname($this->configPath);
+      $config_dir =
+        dirname($this->configPath) |> HH4Shim\to_mixed($$) as string;
       if (!is_dir($config_dir)) {
         mkdir($config_dir);
       }
